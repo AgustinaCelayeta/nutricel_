@@ -12,9 +12,10 @@ export const links = {
 }
 
 // Enlaces públicos de las páginas de reserva de Google Calendar.
-const consultationBookingUrl = ''
-const nutritionPlanBookingUrl = ''
-const anthropometryBookingUrl = ''
+const sharedBookingUrl = 'https://calendar.app.google/LqXW12o5Mc2tpDvF9'
+const consultationBookingUrl = sharedBookingUrl
+const nutritionPlanBookingUrl = sharedBookingUrl
+const anthropometryBookingUrl = sharedBookingUrl
 
 export const bookingUrls = {
   consulta: consultationBookingUrl,
