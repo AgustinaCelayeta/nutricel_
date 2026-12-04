@@ -146,3 +146,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 12px 22px; font-size: .875rem;
 }
 .skip { position: fixed; top: 8px; left: 8px; z-index: 20; padding: 10px 16px; background: white; border-radius: 6px; transform: translateY(-150%); }
 .skip:focus { transform: none; }
+.booking-note { display: block; margin-top: 9px; color: var(--brown); font-size: .875rem; }
+.contact-links a { overflow-wrap: anywhere; }
+.contact-links svg { flex-shrink: 0; }

@@ -1,7 +1,8 @@
 export const contact = {
-  email: '',
-  instagramUrl: '',
-  whatsappUrl: '',
+  email: 'Consultas.nutricel@gmail.com',
+  instagramUrl: 'https://www.instagram.com/nutri.cel/',
+  whatsappUrl: 'https://wa.me/34617913717',
+  whatsappNumber: '+34617913717',
   privacyUrl: '',
 }
 
@@ -10,10 +11,15 @@ export const links = {
   recipes: 'https://tr.ee/CxrPPdWbum',
 }
 
-export const bookingUrls: Record<string, string> = {
-  consulta: '',
-  plan: '',
-  antropometria: '',
+// Enlaces públicos de las páginas de reserva de Google Calendar.
+const consultationBookingUrl = ''
+const nutritionPlanBookingUrl = ''
+const anthropometryBookingUrl = ''
+
+export const bookingUrls = {
+  consulta: consultationBookingUrl,
+  plan: nutritionPlanBookingUrl,
+  antropometria: anthropometryBookingUrl,
 }
 
 export const asset = (path: string) => import.meta.env.BASE_URL + path

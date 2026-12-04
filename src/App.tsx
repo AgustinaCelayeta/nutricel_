@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { CalendarDays, Leaf, Menu, X } from 'lucide-react'
 import { Brand, ContactDetails, CvCard, ExternalButton, InquiryForm, Photo } from './components'
-import { contact, links } from './config'
+import { bookingUrls, contact, links } from './config'
 import { cvLanguages, meals, nav, services } from './content.es'
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [service, setService] = useState('')
 
   return <>
     <a className="skip" href="#contenido">Saltar al contenido</a>
@@ -45,7 +44,12 @@ export default function App() {
           <div className="service-grid">{services.map(item => <article className="service-card" key={item.id}>
             <span className="service-icon"><item.icon size={25} strokeWidth={1.5} /></span>
             <h3>{item.title}</h3><p>{item.description}</p>
-            <a className="button outline" href="#contacto" onClick={() => setService(item.id)}>{item.action}</a>
+            <a className="button outline" href={bookingUrls[item.id] || (
+              contact.whatsappUrl + '?text=' + encodeURIComponent('Hola, Agustina. Me interesa este servicio: ' + item.title + '.')
+            )} target="_blank" rel="noopener noreferrer" aria-describedby={'booking-note-' + item.id}>{item.action}</a>
+            <small className="booking-note" id={'booking-note-' + item.id}>{bookingUrls[item.id]
+              ? 'Abre Google Calendar en otra pestaña.'
+              : 'Agenda en línea pendiente. Este botón abre WhatsApp.'}</small>
           </article>)}</div>
         </div>
       </section>
@@ -91,7 +95,7 @@ export default function App() {
           <div className="section-copy"><p className="eyebrow">Contacto</p><h2 id="contact-title">¿Empezamos?</h2>
             <p>Estoy aquí para acompañarte en este camino hacia una alimentación más consciente y saludable.</p><ContactDetails />
           </div>
-          <InquiryForm service={service} onServiceChange={setService} />
+          <InquiryForm />
         </div>
       </section>
     </main>
